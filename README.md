@@ -8,6 +8,11 @@ requirements interview → API discovery → workload design → `.jmx` generati
 smoke test → approved CLI execution behind safety caps → analysis from raw samples → professional
 report.
 
+**New to performance testing?** Read the
+[Performance Testing Field Guide (PDF, 10 pages)](docs/performance-testing-field-guide.pdf): the
+concepts that matter (users versus requests per second, percentiles, test types, realistic
+workloads, valid results) and what to prepare to get the best results from this skill.
+
 العربية: [README.ar.md](README.ar.md)
 
 ## Contents
@@ -172,6 +177,7 @@ performance-testing/
 jmeter-performance-engineer/
 ├── SKILL.md                              workflow, gates and rules (loaded when the skill triggers)
 ├── README.md / README.ar.md              this documentation
+├── docs/performance-testing-field-guide.pdf   concepts and preparation guide for users
 ├── references/                           loaded on demand
 │   ├── workload-modeling.md              interview, VU/RPS arithmetic, open vs closed, pacing, data volume
 │   ├── performance-testing-types.md      baseline, load, stress, spike, soak, capacity; test matrix

@@ -10,6 +10,8 @@ Smoke ← تنفيذ معتمَد من سطر الأوامر داخل حدود �
 
 English: [README.md](README.md)
 
+دليل المفاهيم (PDF بالإنجليزية، 10 صفحات): [Performance Testing Field Guide](docs/performance-testing-field-guide.pdf)
+
 ## لماذا هذه المهارة
 
 - **تسأل أولًا**: سؤال واحد في كل مرة، وتقرأ ملفات OpenAPI و Postman الموجودة في المشروع قبل أن
