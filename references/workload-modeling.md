@@ -182,6 +182,9 @@ production; parameterise ids from a realistic range.
 
 ## 9. Sanity checks before presenting a workload
 
+The formulas above are Little's Law; `performance-theory.md` explains it together with the
+utilization law, which tells you whether the target system can plausibly serve the rate at all.
+
 - Does `THREADS` support `TARGET_RPS` with the expected response and think times?
 - Is every number at or below the authorized caps, with headroom?
 - Is the total duration inside the approved window?

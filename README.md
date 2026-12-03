@@ -9,9 +9,9 @@ smoke test → approved CLI execution behind safety caps → analysis from raw s
 report.
 
 **New to performance testing?** Read the
-[Performance Testing Field Guide (PDF, 10 pages)](docs/performance-testing-field-guide.pdf): the
-concepts that matter (users versus requests per second, percentiles, test types, realistic
-workloads, valid results) and what to prepare to get the best results from this skill.
+[Performance Testing Field Guide (PDF, 14 pages)](docs/performance-testing-field-guide.pdf): what
+Apache JMeter is and how it works, the concepts that matter (users versus requests per second, percentiles, test types, realistic
+workloads, Little's Law and saturation, valid results) and what to prepare to get the best results from this skill.
 
 العربية: [README.ar.md](README.ar.md)
 
@@ -186,7 +186,14 @@ jmeter-performance-engineer/
 │   ├── authentication-and-correlation.md secrets, bearer/JWT/OAuth2/cookies, refresh, extractors, CSV
 │   ├── result-analysis.md                JTL columns, metrics, percentiles, errors, verdicts, comparisons
 │   ├── bottleneck-investigation.md       monitoring, stop conditions, evidence levels, symptom map
-│   └── reporting-standards.md            report sections, status rules, findings, recommendations
+│   ├── reporting-standards.md            report sections, status rules, findings, recommendations
+│   ├── performance-theory.md             Little's Law, utilization, Amdahl/USL, tail latency, coordinated omission
+│   ├── slo-and-acceptance-criteria.md    SLI/SLO/SLA, writing testable criteria, Apdex, error budgets
+│   ├── diagnostics-cookbook.md           USE/RED methods, read-only commands per stack (host, JVM, DB, k8s)
+│   ├── ci-and-regression.md              baselines, noise, thresholds, pipeline stages, GitHub Actions example
+│   ├── troubleshooting-jmeter.md         symptom-to-fix tables for plan, request, load and generator problems
+│   ├── professional-practice.md          readiness review, risk register, communication, self-review, anti-patterns
+│   └── sources.md                        link-checked bibliography behind every rule
 ├── templates/
 │   ├── test-requirements.md              output of the interview (confirmed vs assumed)
 │   ├── performance-test-plan.md          strategy, scenarios, criteria, approvals

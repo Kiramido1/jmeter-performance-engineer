@@ -10,7 +10,7 @@ Smoke ← تنفيذ معتمَد من سطر الأوامر داخل حدود �
 
 English: [README.md](README.md)
 
-دليل المفاهيم (PDF بالإنجليزية، 10 صفحات): [Performance Testing Field Guide](docs/performance-testing-field-guide.pdf)
+دليل المفاهيم (PDF بالإنجليزية، 14 صفحة، يبدأ بشرح ما هو JMeter): [Performance Testing Field Guide](docs/performance-testing-field-guide.pdf)
 
 ## لماذا هذه المهارة
 
@@ -129,7 +129,7 @@ RPS = عدد المستخدمين الافتراضيين / (زمن الاستج�
 | المسار | المحتوى |
 |---|---|
 | `SKILL.md` | سير العمل والشروط والقواعد |
-| `references/` | ثمانية مراجع تُحمَّل عند الحاجة: نمذجة الحِمل، أنواع الاختبارات، اكتشاف الـ API، أساسيات JMeter و XML العناصر، المصادقة والـ correlation، تحليل النتائج، تتبّع الاختناقات، معايير التقارير |
+| `references/` | خمسة عشر مرجعًا تُحمَّل عند الحاجة: نمذجة الحِمل، أنواع الاختبارات، اكتشاف الـ API، أساسيات JMeter و XML العناصر، المصادقة والـ correlation، تحليل النتائج، تتبّع الاختناقات، معايير التقارير، نظرية الأداء (Little's Law والتشبّع والـ tail latency)، الـ SLO ومعايير القبول، أوامر التشخيص، الـ CI واختبارات الـ regression، حل مشاكل JMeter، الممارسة الاحترافية، والمصادر |
 | `templates/` | قوالب: المتطلبات، خطة الاختبار، التقرير النهائي، ملخّص التشغيل |
 | `scripts/init-workspace.sh` | ينشئ مجلد `performance-testing/` مع `.gitignore` واقٍ |
 | `scripts/validate-jmeter.sh` و `jmx_lint.py` | فحص البيئة وفحص ثابت للخطة بدون إرسال أي طلب |

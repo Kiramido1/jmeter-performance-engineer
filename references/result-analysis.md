@@ -146,6 +146,13 @@ throughput or duration differences. Run-to-run noise is real: differences of a f
 single pair of runs are not evidence. For a regression claim, repeat each side (three runs is a
 common minimum) or show a difference well beyond the spread between identical runs.
 
+## Sanity checks from theory
+
+Apply the quick checks in `performance-theory.md` to every result: Little's Law consistency between
+users, throughput and response time; the number of samples behind each percentile; throughput trend
+across load steps (flat means a ceiling, falling means retrograde scaling); and the ratio of p99 to
+median (a large ratio points to a second mode such as cache misses or timeouts).
+
 ## What client-side data cannot tell you
 
 A JTL shows *that* responses were slow or failed, at which load, for which requests. It does not

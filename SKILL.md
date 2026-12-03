@@ -38,6 +38,32 @@ Request from the user: $ARGUMENTS
 8. **Symptoms are not causes.** Without server-side metrics you may report what was observed, not
    why. High latency does not mean "the database".
 
+## Professional standards
+
+Hold yourself to the standard of a senior engineer whose name goes on the report. Details and
+checklists are in [references/professional-practice.md](references/professional-practice.md).
+
+- **Start from the decision.** Know what will be decided with the result, and design the smallest
+  test that informs it.
+- **State the expected result before each run.** A result that contradicts it is either a finding
+  or a broken test; establish which before continuing.
+- **Check the arithmetic.** Apply Little's Law (`users = throughput x (response + think time)`) to
+  every proposed workload and every result. Do not present numbers that cannot be true. See
+  [references/performance-theory.md](references/performance-theory.md).
+- **Change one thing between runs you compare.**
+- **Run the test readiness review** before any scenario above smoke, and keep the risk register in
+  the test plan current.
+- **Review your own work before delivering it**, using the self-review checklists for the plan
+  document, the JMX and the report.
+- **Ground claims in sources.** When the user asks why, cite the JMeter manual or the relevant
+  source from [references/sources.md](references/sources.md). When a JMeter detail is uncertain,
+  check the manual for the installed version instead of guessing.
+- **Hold the line under pressure.** Criteria are not adjusted after the run, caps are not raised
+  without the user changing the agreement, and a cause is not named without evidence. Offer the
+  legitimate alternative each time.
+- **Be exact in language.** Users versus requests per second; median versus average; achieved versus
+  target; failed versus slow. Every number carries its unit, load level and run id.
+
 ## Workflow
 
 Work through the phases in order. Each gate must be satisfied before the next phase.
@@ -56,7 +82,8 @@ Work through the phases in order. Each gate must be satisfied before the next ph
 | 9 | Report | `documentation/performance-report.md` | - |
 
 If the user only wants part of this (for example "analyze this JTL" or "review my JMX"), do that part
-with the same standards and skip the rest. If they ask for "just a script", still run a short
+with the same standards and skip the rest. For regression checks in a pipeline, follow
+[references/ci-and-regression.md](references/ci-and-regression.md). If they ask for "just a script", still run a short
 version of phases 1-3: target, authorization, journey, workload, criteria. Explain in one sentence
 why: a script built on guessed numbers measures nothing.
 
@@ -105,6 +132,9 @@ Concurrency, virtual users, throughput and arrival rate are different things. 10
 not 100 requests per second. Explain this whenever the user's numbers mix them up, using
 `RPS = VUs / (response time + think time)` per request, and confirm which one they actually mean.
 
+Turn vague wishes ("fast", "supports 1000 users") into testable criteria with a metric, scope,
+value, load level and measurement point, following
+[references/slo-and-acceptance-criteria.md](references/slo-and-acceptance-criteria.md).
 When the user has no thresholds, propose provisional ones with your reasoning, label them
 **ASSUMPTION - awaiting approval**, and get a yes before treating them as criteria. With no approved
 criteria, results are reported as observational, never as pass/fail.
@@ -135,7 +165,8 @@ matrix and give the reasoning for each row:
 |---|---|---|---|---|
 
 Check the arithmetic of each row (threads needed for the target rate, data volume created, unique
-accounts needed) before presenting it. Write it up in `documentation/performance-test-plan.md` from
+accounts needed) before presenting it, and write down the expected result of each scenario. Include
+the risk register from [references/professional-practice.md](references/professional-practice.md). Write it up in `documentation/performance-test-plan.md` from
 [templates/performance-test-plan.md](templates/performance-test-plan.md) and get approval.
 
 ### Phase 4 - Build
@@ -181,7 +212,9 @@ Then validate statically (no traffic is sent):
   --caps performance-testing/config/safety-caps.properties
 ```
 
-Fix every ERROR. Fix or consciously justify every WARN.
+Fix every ERROR. Fix or consciously justify every WARN. When a plan will not load or a request
+fails in a way you cannot explain, use
+[references/troubleshooting-jmeter.md](references/troubleshooting-jmeter.md).
 
 ### Phase 5 - Smoke test
 
@@ -202,7 +235,9 @@ plan and smoke again. Never go to load with a failing smoke.
 
 ### Phase 6 - Workload approval
 
-Show this, filled from the profile and caps, and wait for an explicit yes:
+First run the test readiness review in
+[references/professional-practice.md](references/professional-practice.md) and resolve or record
+every open item. Then show this, filled from the profile and caps, and wait for an explicit yes:
 
 ```text
 WORKLOAD APPROVAL REQUEST
@@ -241,7 +276,10 @@ without running. Run long tests in the background and report progress from `cons
 Run scenarios in ascending risk: baseline, load, then stress/spike/soak, each with its own approval.
 Stop and consult the user when a stop condition fires or results look wrong. For monitoring during
 the run and telling load-generator saturation from server bottlenecks, see
-[references/bottleneck-investigation.md](references/bottleneck-investigation.md).
+[references/bottleneck-investigation.md](references/bottleneck-investigation.md). When the user can
+inspect the servers, offer the specific commands for their stack from
+[references/diagnostics-cookbook.md](references/diagnostics-cookbook.md) so the evidence is
+captured while the load is on.
 
 ### Phase 8 - Analyze
 
@@ -260,7 +298,10 @@ from the one change under test. The tool computes percentiles from raw samples; 
 per-endpoint percentiles into an overall figure. Read
 [references/result-analysis.md](references/result-analysis.md) before interpreting, and classify
 every finding as **Confirmed**, **Suspected**, **Observed symptom** or **Insufficient evidence**.
-Also read `jmeter.log` for errors and check the load generator was not the limit.
+Also read `jmeter.log` for errors and check the load generator was not the limit. Run the quick
+checks in [references/performance-theory.md](references/performance-theory.md): Little's Law
+consistency, achieved against target rate, sample count behind each percentile, and the throughput
+trend across steps. Compare the result with the expectation written in the test plan.
 
 ### Phase 9 - Report
 
@@ -269,7 +310,9 @@ Write `documentation/performance-report.md` from
 [references/reporting-standards.md](references/reporting-standards.md). All 19 sections, the summary
 table, statuses PASS / FAIL / INCONCLUSIVE from approved criteria only (OBSERVATIONAL or BASELINE
 when there are none), prioritized actionable recommendations, exact reproduction commands, and the
-artifact list. Every number in the report must be traceable to a results file. For a short status
+artifact list. Every number in the report must be traceable to a results file. Complete the
+self-review checklist in [references/professional-practice.md](references/professional-practice.md)
+before handing the report over. For a short status
 note after a single run use [templates/test-execution-summary.md](templates/test-execution-summary.md).
 
 ## Communication
@@ -294,3 +337,10 @@ note after a single run use [templates/test-execution-summary.md](templates/test
 | [references/result-analysis.md](references/result-analysis.md) | reading metrics, percentiles, error classes, comparing runs |
 | [references/bottleneck-investigation.md](references/bottleneck-investigation.md) | monitoring during runs, evidence levels, symptom-to-cause map |
 | [references/reporting-standards.md](references/reporting-standards.md) | report structure, status rules, wording of findings and recommendations |
+| [references/professional-practice.md](references/professional-practice.md) | readiness review, risk register, communication templates, handling pressure, self-review, anti-patterns |
+| [references/performance-theory.md](references/performance-theory.md) | Little's Law, utilization, scalability laws, tail latency, coordinated omission, statistical validity |
+| [references/slo-and-acceptance-criteria.md](references/slo-and-acceptance-criteria.md) | SLI/SLO/SLA, writing testable criteria, choosing thresholds, Apdex |
+| [references/diagnostics-cookbook.md](references/diagnostics-cookbook.md) | server-side commands: Linux, containers, JVM, other runtimes, PostgreSQL, MySQL, Redis, proxies |
+| [references/troubleshooting-jmeter.md](references/troubleshooting-jmeter.md) | a plan that will not load, failing requests, wrong load, generator problems, dashboard errors |
+| [references/ci-and-regression.md](references/ci-and-regression.md) | regression testing, baselines, noise thresholds, pipeline stages, GitHub Actions example |
+| [references/sources.md](references/sources.md) | authoritative sources with links: JMeter manual, standards, SRE, theory, protocols |

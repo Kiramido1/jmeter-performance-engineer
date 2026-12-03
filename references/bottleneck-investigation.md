@@ -17,7 +17,8 @@ symptoms."
 | Logs | exceptions, timeouts, pool-exhaustion messages, OOM kills, restarts | application and system logs |
 | Load generator | CPU, memory, network, JMeter heap, `jmeter.log` errors | local `vmstat`/`top`, `jmeter.log` |
 
-Read-only commands may be offered to the user to run on systems they control. Do not log in to
+Concrete commands per stack are in `diagnostics-cookbook.md`. Read-only commands may be offered to
+the user to run on systems they control. Do not log in to
 servers, install agents, or change configuration unless the user explicitly asks for that.
 
 Collecting generator-side metrics alongside a run is cheap and always allowed:
