@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# Test sessions created while trying the skill in place
+performance-testing/
+# Never commit secrets
+.env
+*.env
